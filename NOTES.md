@@ -1,0 +1,3 @@
+J'ai laissé le fichier CLAUDE.md tel qu'il a été généré par Claude Code (/init) car selon moi, tout était conforme à mes attentes.
+
+Au niveau des permission, j'ai autorisé l'exécution des tests, j'ai empêché l'exécution des git push --force ainsi que la lecture des fichiers de configuration (comme .env) pour des raisons de sécurité. J'ai également autorisé l'accès à la documentation et aux fichiers de code source pour permettre une meilleure compréhension du projet.
