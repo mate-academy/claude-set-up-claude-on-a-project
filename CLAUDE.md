@@ -22,5 +22,6 @@ CI runs lint + tests on Node 22; both must pass.
 ## Architecture
 
 - `server.js` builds the Express app, mounts the routers, and exports `app`. It only calls `listen` when run directly (`require.main === module`), so tests can import it without opening a port.
+- `routes/` holds one router file per resource (`users.js`, `health.js`); each is mounted in `server.js`.
 - `db/store.js` is a module-level in-memory store standing in for a database: data resets on restart, and IDs come from an incrementing `nextId`. Because it is a singleton, state changes (e.g. `POST /users`) persist across tests in the same run — tests shouldn't assume a fixed user count.
 - Config comes from environment variables (see `.env.example`); real values go in `.env`, which must never be read or committed.
