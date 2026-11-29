@@ -8,7 +8,6 @@ Small Express REST API (users + health check) with an in-memory store, used as t
 npm install
 npm run dev                                   # API on http://localhost:3000 (node --watch, auto-reload)
 npm test                                      # node:test runner, picks up tests/*.test.js
-node --test --test-name-pattern="404" tests/  # run a single test by name
 npm run lint                                  # ESLint (eslint:recommended)
 ```
 

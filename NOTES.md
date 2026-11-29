@@ -1,12 +1,47 @@
 En CLAUDE.md solo modifiqué la descripción del proyecto a una sola linea.
 Todo lo demás consideré que debe existir y no eliminé nada adicional.
 No había algo más que agregar por el momento.
+Omití el comando: node --test --test-name-pattern="404" tests debido a que para esta prueba se hizo innecesario.
 Al final también agregué una nueva instrucción en Conventions.
 
 Coloqué los permisos que iba a tener el proyecot:
 Allow: Bash(npm test:*)
 Ask: Bash(git push:*)
 Deny: Read(./.env)", "Bash(git push --force:*)
+
+Ejecuté /permissions y adjunto la salida de las reglas:
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+  Permissions  Recently blocked   Allow   Ask   Deny   Auto mode   Workspace
+
+  Claude Code won't ask for these. Rules off in auto mode aren't listed.
+
+  ╭─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+  │ ⌕ Search…                                                                                                                                       │
+  ╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+  ❯ Add a new rule…
+    Bash(npm test:*)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+  Permissions  Recently blocked   Allow   Ask   Deny   Auto mode   Workspace
+
+  Claude Code will always ask for confirmation before using these tools.
+
+  ╭─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+  │ ⌕ Search…                                                                                                                                       │
+  ╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+  ❯ Add a new rule…
+    Bash(git push:*)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+  Permissions  Recently blocked   Allow   Ask   Deny   Auto mode   Workspace
+
+  Claude Code will always reject requests to use denied tools.
+
+  ╭─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+  │ ⌕ Search…                                                                                                                                       │
+  ╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+    Add a new rule…
+    Bash(git push --force:*)
+  ❯ Read(./.env)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
 Si quito la regla de denegación podrían eliminar información crítica.
 
@@ -21,7 +56,6 @@ Small Express REST API (users + health check) with an in-memory store, used as t
 npm install
 npm run dev                                   # API on http://localhost:3000 (node --watch, auto-reload)
 npm test                                      # node:test runner, picks up tests/*.test.js
-node --test --test-name-pattern="404" tests/  # run a single test by name
 npm run lint                                  # ESLint (eslint:recommended)
 ```
 
