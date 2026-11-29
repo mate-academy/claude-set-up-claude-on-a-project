@@ -29,4 +29,4 @@ No rule covers `git commit`, so Claude can still commit, subject to the default 
 ## Verification
 
 - `/memory`: showed the project `CLAUDE.md` and opened it (`Opened ./CLAUDE.md`).
-- `/permissions`: not yet confirmed.
+- `/permissions`: confirmed.
