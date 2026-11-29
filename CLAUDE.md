@@ -22,8 +22,9 @@ node --test --test-name-pattern="GET /health" # single test by name
 
 ## Conventions
 
-- CommonJS (`require` / `module.exports`), not ESM. ESLint is configured as a script with Node + ES2022 globals.
+- Use CommonJS (`require` / `module.exports`), not ESM (`import` / `export`). ESLint is configured as a script with Node + ES2022 globals.
+- Use the `db/store.js` functions for data access, not arrays or other data state declared in route files.
 - Unused params must be named `_`, `req`, `res`, or `next` to avoid the `no-unused-vars` warning.
 - Error responses are JSON: `{ error: "<message>" }` with a 4xx status.
 - Ids are numbers. Route handlers convert `req.params` with `Number(...)` before calling the store.
-- Config comes from `process.env` (e.g. `PORT`). `.env` is git-ignored; `.env.example` documents the variables.
+- Config comes from `process.env` (e.g. `PORT`). Never commit `.env`; `.env.example` documents the variables.
