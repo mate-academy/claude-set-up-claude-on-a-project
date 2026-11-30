@@ -30,3 +30,34 @@ test("POST /users with no body returns 400", async () => {
 
   assert.strictEqual(res.status, 400);
 });
+
+test("DELETE /users/:id removes only that user", async () => {
+  const created = await request(app)
+    .post("/users")
+    .send({ name: "Temp User", email: "temp@example.com" });
+  const { id } = created.body;
+  const before = await request(app).get("/users");
+
+  const res = await request(app).delete(`/users/${id}`);
+  assert.strictEqual(res.status, 204);
+
+  const after = await request(app).get("/users");
+  assert.deepStrictEqual(
+    after.body,
+    before.body.filter((user) => user.id !== id)
+  );
+
+  const missing = await request(app).get(`/users/${id}`);
+  assert.strictEqual(missing.status, 404);
+});
+
+test("DELETE /users/:id returns 404 for a user that does not exist", async () => {
+  const before = await request(app).get("/users");
+  const res = await request(app).delete("/users/9999");
+
+  assert.strictEqual(res.status, 404);
+  assert.strictEqual(res.body.error, "User not found");
+
+  const after = await request(app).get("/users");
+  assert.deepStrictEqual(after.body, before.body);
+});

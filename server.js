@@ -21,3 +21,6 @@ if (require.main === module) {
 }
 
 module.exports = app;
+
+
+// TO-DO: Add error handling middleware to catch and respond to errors in a consistent manner.

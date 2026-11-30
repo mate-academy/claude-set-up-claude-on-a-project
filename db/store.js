@@ -24,4 +24,16 @@ function createUser({ name, email }) {
   return user;
 }
 
-module.exports = { getAllUsers, getUserById, createUser };
+// Returns true if a user was removed, false if the id doesn't exist.
+function deleteUser(id) {
+  const index = users.findIndex((user) => user.id === id);
+
+  if (index === -1) {
+    return false;
+  }
+
+  users.splice(index, 1);
+  return true;
+}
+
+module.exports = { getAllUsers, getUserById, createUser, deleteUser };
