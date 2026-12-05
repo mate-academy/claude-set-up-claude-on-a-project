@@ -20,7 +20,6 @@ CI (`.github/workflows/ci.yml`, Node 22) runs `npm run lint` then `npm test` on 
 - Route handlers access data only through functions exported from `db/store.js`; never touch the `users` array or another data source directly from a route.
 - Errors are returned as JSON `{ error: "<message>" }` with the matching status code (400 for invalid input, 404 for missing resources); successful creates return 201.
 - Tests use `node:test` + `node:assert` + `supertest` against the exported `app` — import `../server`, don't start a real server.
-- Don't change app code unless asked: this repo's current task is the Claude Code setup (`CLAUDE.md`, `.claude/settings.json`, `NOTES.md`).
 
 ## Architecture
 
