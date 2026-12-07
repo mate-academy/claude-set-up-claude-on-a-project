@@ -2,7 +2,7 @@
 
 > This is the first project of the Claude Code course. Finish **Units 1 and 2** before you start.
 
-You'll take everything from Units 1 and 2 and put it to work on a real codebase: install and sign in to Claude Code, then give this project a `CLAUDE.md` and permission rules that make Claude genuinely useful from the very first session.
+You'lllll take everything from Units 1 and 2 and put it to work on a real codebase: install and sign in to Claude Code, then give this project a `CLAUDE.md` and permission rules that make Claude genuinely useful from the very first session.
 
 This is also the repository you'll keep building on as the course continues — each level's project adds to it, all the way to a shareable plugin at the end.
 
@@ -45,9 +45,9 @@ npm run lint     # checks code style
    claude --version
    ```
 3. Get this repo onto your machine and open a terminal in the project folder. **Opening a terminal** (the app where you type commands):
-    -   **Mac** - press `Cmd + Space`, type "Terminal", press Enter.
-    -   **Windows** - open "Terminal" or "PowerShell" from the Start menu.
-    -   **Linux** - open your "Terminal" app (often `Ctrl + Alt + T`).**Getting into the project folder** - copy the repo to your machine, then move into it:
+   - **Mac** - press `Cmd + Space`, type "Terminal", press Enter.
+   - **Windows** - open "Terminal" or "PowerShell" from the Start menu.
+   - **Linux** - open your "Terminal" app (often `Ctrl + Alt + T`).**Getting into the project folder** - copy the repo to your machine, then move into it:
 
 ```
    git clone <your-repo-url>
