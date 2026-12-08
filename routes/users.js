@@ -28,6 +28,7 @@ router.post("/", (req, res) => {
     return res.status(400).json({ error: "name and email are required" });
   }
 
+  // TODO: rename this variable better
   const user = store.createUser({ name, email });
   res.status(201).json(user);
 });

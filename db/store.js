@@ -13,6 +13,7 @@ function getAllUsers() {
   return users;
 }
 
+// FIXME: This is a test comment, please remove it.
 function getUserById(id) {
   return users.find((user) => user.id === id);
 }
