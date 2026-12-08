@@ -2,7 +2,7 @@
 
 `CLAUDE.md` records the commands used for development and verification, the router/store boundaries, and the no-listener rule for tests. I left out generic coding advice, one-off tasks, and secrets so the file stays useful in a fresh session.
 
-The settings allow the exact `npm test` command, ask before a Git push, and deny a direct read of the project’s `.env` and common force-push commands. Those rules guard against routine mistakes. They are not a substitute for keeping secrets out of the workspace or protecting branches on GitHub.
+The settings allow the exact `npm test` command and ask before a Git push. Denying a direct read of `.env` helps keep credentials out of the session. Blocking common force-push commands helps prevent overwriting someone else's commits on a remote branch. These rules do not replace secret hygiene or GitHub branch protection.
 
 ## Verification
-Pending Claude Code sign-in for the interactive checks. In a fresh session, run `/memory` to check that `CLAUDE.md` loaded, inspect the rules under `/permissions`, and ask how to run the tests. Expected answer: `npm test`. These checks have not been recorded as passed.
+Claude Code is signed out on the test machine, so the required fresh-session checks are pending. Once signed in, verify that `/memory` shows the project `CLAUDE.md`, `/permissions` lists the allow, deny, and ask rules, and Claude answers the test-command question with `npm test`.
