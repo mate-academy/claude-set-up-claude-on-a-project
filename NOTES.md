@@ -15,7 +15,7 @@ Saya memilih mempertahankan aturan pemisahan router dan akses data karena aturan
 
 Saya memutuskan menghapus penjelasan tentang CI (`.github/workflows/ci.yml`) karena informasi tersebut sudah tersedia dalam file workflow dan tidak perlu diulang dalam `CLAUDE.md`.
 
-Saya tetap mempertahankan perintah pengujian satu file, yaitu `node --test tests/users.test.js`, karena berbeda dari `npm test` yang menjalankan seluruh pengujian.
+Saya juga tidak memasukkan perintah khusus untuk menjalankan satu file tes atau satu tes berdasarkan nama, karena perintah umum `npm test` sudah cukup.
 
 Saya tidak memasukkan informasi rahasia, dokumentasi panjang, atau catatan pekerjaan sementara.
 
