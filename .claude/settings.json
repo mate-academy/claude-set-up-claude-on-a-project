@@ -1,0 +1,38 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm test)",
+      "Bash(npm test:*)",
+      "Bash(npm run lint)",
+      "Bash(npm run dev)",
+      "Bash(node --test:*)",
+      "Bash(git status)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "PowerShell(npm test)",
+      "PowerShell(npm test:*)",
+      "PowerShell(npm run lint)",
+      "PowerShell(npm run dev)",
+      "PowerShell(node --test:*)",
+      "PowerShell(git status)",
+      "PowerShell(git diff:*)",
+      "PowerShell(git log:*)"
+    ],
+    "ask": [
+      "Bash(npm install:*)",
+      "Bash(git commit:*)",
+      "Bash(git push:*)",
+      "PowerShell(npm install:*)",
+      "PowerShell(git commit:*)",
+      "PowerShell(git push:*)"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Edit(./.env)",
+      "Bash(npm audit fix --force:*)",
+      "Bash(git push --force:*)",
+      "PowerShell(npm audit fix --force:*)",
+      "PowerShell(git push --force:*)"
+    ]
+  }
+}
