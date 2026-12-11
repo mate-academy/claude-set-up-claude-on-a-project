@@ -17,7 +17,7 @@ A small Express (CommonJS, Node 22) REST API for users, used as the starter proj
 - Write tests with `node:test` + `node:assert` + `supertest`, not Jest or Mocha. Import `app` from `../server` and call `request(app)`; never start a real server in tests.
 - Route handlers access data only through functions exported by `db/store.js`; never touch the `users` array directly.
 - Unused `req`, `res`, `next` or `_` arguments are allowed by the lint config; keep the standard Express handler signature.
-- IDs are numbers. Routes convert req.params.id with Number() because the store compares with ===. Add a short note so new routes keep doing the same.
+- IDs are numbers. Routes convert req.params.id with Number() because the store compares with ===.
 - Before finishing a change, run 'npm run lint' then 'npm test', the same order as CI.
 
 ## Architecture
