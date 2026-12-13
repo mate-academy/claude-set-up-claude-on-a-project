@@ -1,25 +1,21 @@
-# NOTES
+# Notes: Claude Code setup
 
-## What's in CLAUDE.md, and what I left out
+## Fetch MCP server
 
-`CLAUDE.md` has four short parts: a one-line description, the three commands I run (`dev`, `test`, `lint`), four "use X, not Y" conventions, and a three-line architecture map. Each convention comes from the code itself: CommonJS because ESLint parses files as scripts, one `express.Router()` per resource with JSON `{ error }` responses, data access only through `db/store.js`, and tests written with `node:test` + `supertest` against the exported `app`. I wrote them as direct rules so Claude can follow them without asking.
+The project-scoped `fetch` server (`uvx mcp-server-fetch`, registered in `.mcp.json`) lets Claude pull Express documentation while working on routes, so it can check the real API instead of guessing from memory. The allow rule in `.claude/settings.json` permits only `mcp__fetch__fetch`, so no other tool from that server runs without asking. I used it to read the Express routing guide.
 
-I left out anything Claude can see quickly by reading the code, such as the list of endpoints, the seed users, the Express version and how `server.js` avoids opening a port in tests. These go stale and use up context in every session. I also left out secrets and `.env` values, the course instructions from the README, and one-off notes. They're either sensitive or only matter for a single task.
+## express-route skill
 
-## Permission rules, and why the deny rules matter
+`.claude/skills/express-route/SKILL.md` captures the route conventions of this repo: one `express.Router()` per resource in `routes/`, data access only through `db/store.js`, validation at the top of the handler, errors as `res.status(code).json({ error })` (400 for bad input, 404 for unknown ids), and tests with `node:test` + `supertest`. Its description is worded to say it is for adding or changing an Express route or endpoint in this repo, so it fires on those requests and nothing else. It fired on "add a DELETE /users/:id endpoint". <!-- TODO: confirm, or replace with "after tightening the description" -->
 
-- **Allow:** `npm test`, `npm run lint`, `npm run dev`. These are safe and run all the time, so prompting for them every time only slows things down.
-- **Ask:** `git push`. Pushing is visible to other people and hard to undo, so I want to approve each one.
-- **Deny:** reading `.env` / `.env.*`, `git push --force`, and `rm -rf`.
+## /review-changes command
 
-Without the deny rules, Claude could read `.env` while debugging config, and real secrets would then end up in the conversation, which is sent to the model and could be pasted into code or commit messages. A force-push could overwrite commits on a shared branch. A wrong `rm -rf` could delete files that aren't in git, and those can't be recovered.
+`.claude/commands/review-changes.md` reviews uncommitted and branch changes against `main` using the project checklist: routes go through `db/store.js`, 400 with a clear error for invalid input, 404 for unknown ids, tests not edited, and `npm test` and `npm run lint` pass. It is worth a shortcut because it is a review I would otherwise retype or skip before every merge. `$ARGUMENTS` adds an optional extra focus, for example `/review-changes error messages`.
 
-The `Read` deny rules only cover Claude's Read tool, so a shell command like `cat .env` would still prompt. It isn't silently blocked. `Read(./.env.*)` also blocks `.env.example`, which holds no secrets. I accept that cost for a simpler rule. Also, the repo's `.gitignore` indents every line after the first, and git treats the leading spaces as part of the pattern, so `.env` is **not** actually git-ignored. That should be fixed separately.
+## PreToolUse hook on Edit|Write
 
-## Verification
+The hook in `.claude/settings.json` runs `.claude/hooks/protect-tests.js` before every Edit or Write. If the target file is inside `tests/` (either `/` or `\` separators), it prints "Tests are the spec here: don't edit files in tests/." and exits with code 2, which blocks the call. Because the tests are the spec, Claude should change the code to match them, not the other way round. It blocked my test edit.
 
-I checked the setup in a fresh Claude Code session started from the project root:
+## Headless run
 
-- `/memory` listed and opened `./CLAUDE.md`, so the project file is loaded.
-- `/permissions` showed my allow, ask and deny rules from `.claude/settings.json`.
-- Asked "How do I run the tests here?", Claude answered `npm test`, taken from `CLAUDE.md`.
+`claude -p "Run npm test..." --allowedTools "Bash(npm test:*)" "Read"` runs Claude non-interactively. Only those two tools are allowed because a headless run has nobody to approve prompts, so it needs exactly what the job requires: running the test suite and reading files to explain a failure. Nothing can edit files or run other commands. Result: <!-- TODO: paste the outcome of step 12 -->
