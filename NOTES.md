@@ -6,7 +6,7 @@ The project-scoped `fetch` server (`uvx mcp-server-fetch`, registered in `.mcp.j
 
 ## express-route skill
 
-`.claude/skills/express-route/SKILL.md` captures the route conventions of this repo: one `express.Router()` per resource in `routes/`, data access only through `db/store.js`, validation at the top of the handler, errors as `res.status(code).json({ error })` (400 for bad input, 404 for unknown ids), and tests with `node:test` + `supertest`. Its description is worded to say it is for adding or changing an Express route or endpoint in this repo, so it fires on those requests and nothing else. It fired on "add a DELETE /users/:id endpoint". <!-- TODO: confirm, or replace with "after tightening the description" -->
+`.claude/skills/express-route/SKILL.md` captures the route conventions of this repo: one `express.Router()` per resource in `routes/`, data access only through `db/store.js`, validation at the top of the handler, errors as `res.status(code).json({ error })` (400 for bad input, 404 for unknown ids), and tests with `node:test` + `supertest`. Its description is worded to say it is for adding or changing an Express route or endpoint in this repo, so it fires on those requests and nothing else. It fired on the first try, on the request "Plan how you would add a DELETE /users/:id endpoint".
 
 ## /review-changes command
 
@@ -18,4 +18,10 @@ The hook in `.claude/settings.json` runs `.claude/hooks/protect-tests.js` before
 
 ## Headless run
 
-`claude -p "Run npm test..." --allowedTools "Bash(npm test:*)" "Read"` runs Claude non-interactively. Only those two tools are allowed because a headless run has nobody to approve prompts, so it needs exactly what the job requires: running the test suite and reading files to explain a failure. Nothing can edit files or run other commands. Result: <!-- TODO: paste the outcome of step 12 -->
+`claude -p "Run npm test..." --allowedTools "Bash(npm test:*)" "Read"` runs Claude non-interactively. Only those two tools are allowed because a headless run has nobody to approve prompts, so it needs exactly what the job requires: running the test suite and reading files to explain a failure. Nothing can edit files or run other commands. Result:
+
+```
+All 4 tests passed, with 0 failures, 0 skipped and 0 cancelled.
+They cover `GET /health`, `GET /users`, `GET /users/:id` returning 404 for a missing user, and `POST /users` with no body returning 400.
+The run took about 570 ms.
+```
