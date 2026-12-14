@@ -1,4 +1,4 @@
-I removed a couple of lines from the generated CLAUDE.md file as they were a bit not required. In the commands section I reduced the number of commands listed to just 'npm run dev', 'npm test' and 'npm run lint'. The removed commands covered running individual tests which are superfluous. Everything else remained in the file, albeit I moved the commands section which was listed last to being after commands.
+I removed a couple of lines from the generated CLAUDE.md file as they weren't needed. In the commands section I reduced the number of commands listed to just 'npm run dev', 'npm test' and 'npm run lint'. The removed commands covered running individual tests which are superfluous. I moved the conventions section which was listed last to being after commands. And lastly I removed the last conventions line about not changing the app code, as this doesn't seem appropriate.
 
 
 
