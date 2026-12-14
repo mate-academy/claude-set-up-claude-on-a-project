@@ -1,0 +1,3 @@
+# Notes
+
+My CLAUDE.md holds only what Claude cannot easily infer from the code: the exact npm commands, the architecture rules (such as keeping the `require.main` guard in `server.js` and routing data access through `db/store.js`), and the conventions for errors and tests. I left out general coding advice and anything that changes often or can be read directly from the files, because that would go stale or add noise. My permission rules allow only `npm test` and `npm start`, deny `rm -rf ./`, and make web searches ask first; without the deny rule, a single bad command could wipe the whole project folder, including untracked files like CLAUDE.md and `.claude/` that git cannot restore.
