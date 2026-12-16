@@ -33,6 +33,6 @@ One limit: the force-push deny only matches when the flag comes right after `git
 
 ## Checking it
 
-- [ ] `/memory` lists `CLAUDE.md` as loaded.
-- [ ] `/permissions` lists the allow, ask and deny rules from `.claude/settings.json`.
-- [ ] In a fresh session, Claude answers "How do I run the tests here?" from `CLAUDE.md`.
+- [x] `/memory` lists `CLAUDE.md` as loaded.
+- [x] `/permissions` lists the allow, ask and deny rules from `.claude/settings.json`.
+- [x] In a fresh session, Claude answers "How do I run the tests here?" from `CLAUDE.md`.
