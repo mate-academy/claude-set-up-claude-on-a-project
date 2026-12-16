@@ -1,0 +1,3 @@
+- an allow rule for npm test
+- an ask rule for git push
+- deny rules for reading .env and force-pushing
