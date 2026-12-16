@@ -29,6 +29,4 @@ CI (`.github/workflows/ci.yml`) runs lint, then tests, on Node 22. Run both befo
 
 ## Workflow
 
-- Ask before you edit app code (`server.js`, `routes/`, `db/`). The current course project is about Claude Code setup, not about changing the app.
-- One branch per course level (e.g. `set-up-claude`). Open PRs against the upstream course repo, not the fork.
 - Never commit `.env` or `.claude/settings.local.json`. `.claude/settings.json` is shared and committed.

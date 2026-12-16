@@ -7,11 +7,12 @@
 - The commands: `dev`, `test`, `lint`, and how to run a single test with `node --test --test-name-pattern`. I also noted that `npm test` uses Node's built-in runner, not Jest, and that ESLint uses the legacy `.eslintrc.json` config. Claude would likely guess wrong on both.
 - Conventions Claude couldn't safely infer: use CommonJS (lint fails on ES modules), return errors as `{ error }` JSON, and go through `db/store.js` for all data access.
 - A short architecture note. The main gotcha is that the in-memory store is shared across all tests in a run. So does the `require.main` guard that lets tests import `app` without opening a port.
-- A rule to ask before editing app code, plus the branch-per-level and PR-to-upstream workflow.
+- A workflow rule: never commit `.env` or `.claude/settings.local.json`.
 
 **Left out:**
 - File-by-file listings, which Claude can read from the code.
 - Generic advice like "write clean code".
+- Course-specific steps (one branch per level, where to open PRs, not touching the app this level). They're one-off and don't describe the project.
 - Setup steps already in the README.
 - Anything secret: no values from `.env`, only the rule never to commit it.
 
@@ -29,7 +30,7 @@ One limit: the force-push deny only matches when the flag comes right after `git
 
 ## A fix along the way
 
-`/init` found that the lines in `.gitignore` had leading spaces. Because of that, `.env` and `.claude/settings.local.json` were not ignored at all. I removed the spaces and checked the result with `git check-ignore`.
+`/init` found that the lines in `.gitignore` had leading spaces. Because of that, `.env` and `.claude/settings.local.json` were not ignored at all. Git treats leading spaces as part of the pattern, so `   .env` never matches `.env`. With the original file, `git check-ignore -v .env .claude/settings.local.json` prints nothing and exits 1, meaning neither file is ignored. After removing the spaces, it reports both files as ignored. That's why the fix stays in.
 
 ## Checking it
 
