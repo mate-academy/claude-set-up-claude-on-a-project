@@ -15,3 +15,8 @@ I deliberately left out anything Claude can read straight from the code, such as
 - **deny:** reading `.env` (through both `Read` and `cat`), `git push --force` / `-f`, and `rm -rf`.
 
 Without the deny rules, Claude could open `.env` while debugging a config issue. Its secrets would then be in the conversation, and from there they could be pasted into logs, commits or a PR. A force-push could overwrite teammates' commits on a shared branch with no easy way back, and a mistaken `rm -rf` could wipe out uncommitted work. While setting this up I also found that `.gitignore` had indented lines that never matched, so `.env` wasn't actually ignored. That's a reminder that the deny rule is a second layer of protection, not a replacement for a working `.gitignore`.
+
+## Verification
+
+- **CLAUDE.md loaded:** `/memory` shows the project CLAUDE.md as loaded, and Claude followed it during the session (for example, it committed on a branch and never read `.env`).
+- **Permission rules active:** `/permissions` shows the allow, ask and deny rules from `.claude/settings.json`. That includes `Bash(cat .env:*)`, which was added during the session, so the settings file is the one being read.
