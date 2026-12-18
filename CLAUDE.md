@@ -2,7 +2,7 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-An Express REST API for users, with an in-memory data store.
+An Express REST API with a `/users` resource backed by an in-memory data store, plus a `/health` liveness check (`GET /health` returns `{ "status": "ok" }`).
 
 ## Commands
 
