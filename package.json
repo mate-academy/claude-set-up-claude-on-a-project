@@ -15,6 +15,7 @@
   },
   "devDependencies": {
     "eslint": "^8.57.0",
+    "prettier": "^3.10.3",
     "supertest": "^7.0.0"
   }
 }

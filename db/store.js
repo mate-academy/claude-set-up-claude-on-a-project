@@ -7,6 +7,7 @@ let users = [
   { id: 2, name: "Alan Turing", email: "alan@example.com" },
 ];
 
+
 let nextId = 3;
 
 function getAllUsers() {

@@ -1,0 +1,29 @@
+#!/bin/bash
+# Git pre-commit: видаляє рядки console.log/debug/info зі staged .js-файлів
+# і додає зміни назад у staging.
+
+changed=()
+while IFS= read -r f; do
+  [ -f "$f" ] || continue
+  grep -qE '^\s*console\.(log|debug|info)\(' "$f" || continue
+  # не чіпаємо файли з незастейдженими змінами, щоб не застейджити зайве
+  if ! git diff --quiet -- "$f"; then
+    echo "Пропущено $f: є незастейджені зміни, прибери console.log вручну" >&2
+    continue
+  fi
+  perl -i -ne 'print unless /^\s*console\.(log|debug|info)\(.*\)\s*;?\s*$/' "$f"
+  git add -- "$f"
+  changed+=("$f")
+done < <(git diff --cached --name-only --diff-filter=ACM -- '*.js' '*.mjs' '*.cjs')
+
+[ ${#changed[@]} -gt 0 ] && echo "Видалено console.log у: ${changed[*]}" >&2
+
+# Лишились багаторядкові/inline виклики — блокуємо коміт
+left=$(git diff --cached --name-only --diff-filter=ACM -- '*.js' '*.mjs' '*.cjs' \
+  | xargs -I{} grep -nH -E 'console\.(log|debug|info)\(' {} 2>/dev/null)
+if [ -n "$left" ]; then
+  echo "Лишились console.log, які не вдалося прибрати автоматично:" >&2
+  echo "$left" >&2
+  exit 1
+fi
+exit 0

@@ -1,6 +1,7 @@
 const express = require("express");
 
 const usersRoutes = require("./routes/users");
+const userCardRoutes = require("./routes/user-card");
 const healthRoutes = require("./routes/health");
 
 const app = express();
@@ -8,6 +9,7 @@ const app = express();
 app.use(express.json());
 
 app.use("/users", usersRoutes);
+app.use("/users", userCardRoutes);
 app.use("/health", healthRoutes);
 
 const PORT = process.env.PORT || 3000;
@@ -16,7 +18,6 @@ const PORT = process.env.PORT || 3000;
 // so the tests can import `app` without opening a real port.
 if (require.main === module) {
   app.listen(PORT, () => {
-    console.log(`API listening on http://localhost:${PORT}`);
   });
 }
 
