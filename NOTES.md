@@ -20,6 +20,8 @@ Without the deny rules, Claude could read real secrets from `.env` into the conv
 
 - `claude --version` returns 2.1.353.
 - In a fresh session, Claude listed this `CLAUDE.md` as loaded and answered "How do I run the tests here?" from it.
+- `/memory` shows the project `CLAUDE.md` as loaded.
+- `/permissions` shows the rules: `npm test` and `npm run lint` under Allow, `git push` under Ask, and reading `.env` and force-pushing under Deny.
 - In fresh sessions, reading a dummy `.env` and running `git push --force --dry-run` were both denied.
 - `npm test` passes (4 of 4) and `npm run lint` reports no problems.
 
