@@ -1,0 +1,2 @@
+-I actually used the init command so it placed the rules for me there.
+-I used the exmaple your provided on reading the environment file, and if it wasn't there anybody could read sensitive information from the file. The rule placed forbids it.
