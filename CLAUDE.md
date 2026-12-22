@@ -1,4 +1,4 @@
-/p# CLAUDE.md
+# CLAUDE.md
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
@@ -7,7 +7,6 @@ A small Express (CommonJS, Node 22) REST API for users, used as the starter proj
 ## Commands
 
 - `npm run dev` — start the API with `node --watch` on `http://localhost:3000` (`PORT` overrides)
-- `npm test` — run all tests with Node's built-in runner (`node --test`)
 - `npm run lint` — ESLint (`eslint:recommended`, ESLint 8 with `.eslintrc.json`)
 
 CI (`.github/workflows/ci.yml`) runs `npm run lint` then `npm test` on every push and PR; both must pass.
@@ -25,4 +24,3 @@ CI (`.github/workflows/ci.yml`) runs `npm run lint` then `npm test` on every pus
 - Use `node:test` and `node:assert`, not Jest or Mocha; don't add a test framework.
 - Errors are returned as JSON `{ "error": "<message>" }` with the matching status (400 for invalid input, 404 for missing records); successful creates return 201.
 - Parse route params explicitly (`Number(req.params.id)`) — the store compares IDs with `===`.
-- Don't change app code unless asked: this repo's course task is configuring Claude Code (`CLAUDE.md`, `.claude/settings.json`, `NOTES.md`), not the API.
