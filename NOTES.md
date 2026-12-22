@@ -26,7 +26,7 @@ I kept the file short because it loads into every session. Every line had to pas
 
 Without the `.env` deny rule, Claude could read real secrets into the conversation. They might then be sent to the model, echoed into output, or pasted into a file that gets committed. Without the force-push deny, one mistaken command could overwrite the remote branch history. A deny rule beats any allow and can't be approved by accident in the moment.
 
-The force-push rules match the flag wherever it appears after `git push`. That covers both `git push --force origin main` and `git push origin main --force`. A `*` in a rule matches any text, so `git push * --force*` also catches `--force-with-lease`. The `-f` rules need a space on both sides of the flag, so options like `--follow-tags` aren't blocked by mistake.
+The force-push rules match the flag wherever it appears after `git push`. That covers `git push --force origin main`, `git push origin main --force`, a bare `git push -f`, and a `+` refspec in any position (`git push +main`, `git push origin +main`). A `*` in a rule matches any text, so `git push * --force*` also catches `--force-with-lease`. The `-f` rules need a space on both sides of the flag, so options like `--follow-tags` aren't blocked by mistake.
 
 Limits: the rules only match the command text as written. A combined short flag (`-uf`) or another way of calling git (`git -C . push --force`, `sh -c '...'`) gets past them, and `git -C . push` also skips the `git push` ask rule. The deny rules guard against mistakes, not against a determined bypass. Branch protection on the remote is the real safeguard.
 
