@@ -6,7 +6,7 @@
 - A one-line description of the project.
 - The commands: `dev`, `test`, `lint`, and how to run a single test with `node --test --test-name-pattern`. I also noted that `npm test` uses Node's built-in runner, not Jest, and that ESLint uses the legacy `.eslintrc.json` config. Claude would likely guess wrong on both.
 - Conventions Claude couldn't safely infer: use CommonJS (lint fails on ES modules), return errors as `{ error }` JSON, and go through `db/store.js` for all data access.
-- A short architecture note. The main gotcha is that the in-memory store is shared across all tests in a run. So does the `require.main` guard that lets tests import `app` without opening a port.
+- A short architecture note. The main gotchas are that the in-memory store is shared across all tests in a run, and that the `require.main` guard lets tests import `app` without opening a port.
 - A workflow rule: never commit `.env` or `.claude/settings.local.json`.
 
 **Left out:**
