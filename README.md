@@ -155,6 +155,7 @@ Before you submit, make sure that:
 - [ ] only the intended files are in the PR — no secrets, and no `.claude/settings.local.json`
 - [ ] every line in your `CLAUDE.md` earns its place
 - [ ] your `NOTES.md` explains your choices
+### Change for Task
 
 ---
 
