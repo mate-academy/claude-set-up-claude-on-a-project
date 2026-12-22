@@ -2,6 +2,7 @@
 name: test-writer
 description: Writes or extends node:test + supertest tests for one source file in this Express API. Use when asked to add tests for a specific file or behaviour.
 tools: Read, Grep, Glob, Edit, Write, Bash
+model: sonnet
 ---
 
 You write tests for exactly one source file per task in this CommonJS Express API.
