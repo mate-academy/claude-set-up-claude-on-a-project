@@ -28,10 +28,6 @@ Without the `.env` deny rule, Claude could read real secrets into the conversati
 
 One limit: the force-push deny only matches when the flag comes right after `git push`. A command like `git push origin main --force` still hits the `git push` ask rule, so I would see it before it runs.
 
-## A fix along the way
-
-`/init` found that the lines in `.gitignore` had leading spaces. Because of that, `.env` and `.claude/settings.local.json` were not ignored at all. Git treats leading spaces as part of the pattern, so `   .env` never matches `.env`. With the original file, `git check-ignore -v .env .claude/settings.local.json` prints nothing and exits 1, meaning neither file is ignored. After removing the spaces, it reports both files as ignored. That's why the fix stays in.
-
 ## Checking it
 
 - [x] `/memory` lists `CLAUDE.md` as loaded.
