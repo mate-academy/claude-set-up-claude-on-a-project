@@ -1,4 +1,4 @@
-# CLAUDE.md
+/p# CLAUDE.md
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
@@ -8,7 +8,6 @@ A small Express (CommonJS, Node 22) REST API for users, used as the starter proj
 
 - `npm run dev` — start the API with `node --watch` on `http://localhost:3000` (`PORT` overrides)
 - `npm test` — run all tests with Node's built-in runner (`node --test`)
-- `node --test --test-name-pattern="404" tests/users.test.js` — run a single test by name
 - `npm run lint` — ESLint (`eslint:recommended`, ESLint 8 with `.eslintrc.json`)
 
 CI (`.github/workflows/ci.yml`) runs `npm run lint` then `npm test` on every push and PR; both must pass.

@@ -23,18 +23,6 @@
 
 Every line in the file should stop a mistake or save a question. Anything else uses up context in every session.
 
-## Permission rules
-
-- **Allow:** `npm test`, `npm run lint`, `npm run dev`. They're safe, I run them constantly, and approving each one is just noise.
-- **Ask:** `git push`. Pushing publishes work, so I want to confirm each time.
-- **Deny:**
-  - `Read(./.env)`: without this, Claude could read real secrets into the conversation. They could end up in its replies or in commits.
-  - `git push --force` / `git push -f`: these can overwrite history on the remote. You can't easily undo that.
-
-`.env.example` stays readable on purpose. It only holds sample values and shows Claude which config the app expects.
-
-I also fixed `.gitignore`. Every entry after `node_modules/` was indented with spaces. Git treats those spaces as part of the pattern, so `.env` wasn't actually ignored. I checked with `git check-ignore -v .env`.
-
 ## Verification
 
 - `/memory` shows `CLAUDE.md` loaded from the project root.
