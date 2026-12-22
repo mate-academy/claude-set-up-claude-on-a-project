@@ -22,11 +22,13 @@ I kept the file short because it loads into every session. Every line had to pas
 
 - **Allow** `npm test`, `npm run lint` and `node --test`: they run often and are safe, so prompts for them would only slow things down.
 - **Ask** before `git push`, so nothing leaves my machine without my confirmation.
-- **Deny** reading or editing `.env`, and `git push --force` / `-f`.
+- **Deny** reading or editing `.env`, and any force push: `--force`, `--force-with-lease`, `--force-if-includes`, `-f`, or a `+` refspec such as `+main`.
 
 Without the `.env` deny rule, Claude could read real secrets into the conversation. They might then be sent to the model, echoed into output, or pasted into a file that gets committed. Without the force-push deny, one mistaken command could overwrite the remote branch history. A deny rule beats any allow and can't be approved by accident in the moment.
 
-One limit: the force-push deny only matches when the flag comes right after `git push`. A command like `git push origin main --force` still hits the `git push` ask rule, so I would see it before it runs.
+The force-push rules match the flag wherever it appears after `git push`. That covers both `git push --force origin main` and `git push origin main --force`. A `*` in a rule matches any text, so `git push * --force*` also catches `--force-with-lease`. The `-f` rules need a space on both sides of the flag, so options like `--follow-tags` aren't blocked by mistake.
+
+Limits: the rules only match the command text as written. A combined short flag (`-uf`) or another way of calling git (`git -C . push --force`, `sh -c '...'`) gets past them, and `git -C . push` also skips the `git push` ask rule. The deny rules guard against mistakes, not against a determined bypass. Branch protection on the remote is the real safeguard.
 
 ## Checking it
 
