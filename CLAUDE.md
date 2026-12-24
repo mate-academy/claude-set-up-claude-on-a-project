@@ -2,7 +2,7 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-Small Express 4 REST API (users and health endpoints) backed by an in-memory store. It is the starter repo for a Claude Code course; the README's current project is about Claude configuration only and says not to change the app code.
+Small Express 4 REST API (users and health endpoints) backed by an in-memory store. It is the starter repo for a Claude Code course.
 
 ## Commands
 
@@ -10,7 +10,6 @@ Small Express 4 REST API (users and health endpoints) backed by an in-memory sto
 - `npm run dev`: start the API with file watching on http://localhost:3000
 - `npm test`: run all tests (Node's built-in runner)
 - `node --test tests/users.test.js`: run one test file
-- `node --test --test-name-pattern="GET /health" tests/users.test.js`: run tests matching a name
 - `npm run lint`: run ESLint
 
 CI runs lint and tests on Node 22 for every push and pull request.
