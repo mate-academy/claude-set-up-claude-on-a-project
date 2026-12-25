@@ -12,7 +12,7 @@ I left out a file-by-file tour, the seed users, and the details of each endpoint
 - **Ask:** `git push`, so nothing leaves my machine without me seeing it first.
 - **Deny:** reading `.env`, and `git push --force` / `-f`.
 
-Without the `.env` deny rule, Claude could read real secrets into a session, and from there they could end up in a log, a commit or a pasted snippet. That risk is bigger in this repo than it looks: the `.gitignore` lines for `.env` and `.claude/settings.local.json` are indented, and git doesn't match patterns with leading spaces, so neither file is actually ignored. The force-push deny rule stops Claude from overwriting history on the remote, which can't easily be undone.
+Without the `.env` deny rule, Claude could read real secrets into a session, and from there they could end up in a log, a commit or a pasted snippet. That risk was bigger in this repo than it looked. The task says `.gitignore` already covers `.env` and `.claude/settings.local.json`, but in the original file those lines started with spaces, which git treats as part of the pattern. Testing with `git check-ignore -v` showed that the repo's `.gitignore` matched neither file. I removed the spaces, and both are now ignored. The force-push deny rule stops Claude from overwriting history on the remote, which can't easily be undone.
 
 ## Verification
 
