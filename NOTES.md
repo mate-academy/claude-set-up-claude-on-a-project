@@ -16,4 +16,4 @@ Without the `.env` deny rule, Claude could read real secrets into a session, and
 
 ## Verification
 
-In a fresh session, `/memory` should list this `CLAUDE.md` as loaded and `/permissions` should show the allow, ask and deny rules above.
+I ran both commands in Claude Code from the project folder. `/memory` listed this project's `./CLAUDE.md` under "Project instructions". `/permissions` showed `npm test` and `npm run lint` under Allow, `git push` under Ask, and reading `.env`, `git push --force` and `git push -f` under Deny.
