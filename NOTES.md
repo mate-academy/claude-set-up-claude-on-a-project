@@ -15,3 +15,5 @@ One line covers something I did not expect. The README says `.gitignore` already
 - **Deny** reading `.env` and force-pushing.
 
 Without the deny rules, Claude could read real secrets into a conversation while looking for a setting, or a force-push could overwrite commits on the remote. The rules have limits: `git push origin main --force` does not start with `git push --force`, so the ask rule on `git push` is what catches it.
+
+I ran `/memory` and `/permissions` to check the setup: the project `CLAUDE.md` is loaded as project memory (`/context` lists it too), `npm test` and `npm run lint` appear under Allow, and when I had Claude try to read `.env`, the call was denied.
