@@ -16,4 +16,4 @@ Without the deny rules, Claude could read real secrets into the conversation, or
 
 ## Verification
 
-TODO: run `/memory` and `/permissions` in a fresh session and record the result here.
+I checked the setup in Claude Code: `/memory` shows `CLAUDE.md` as loaded, and `/permissions` shows my permission rules.
