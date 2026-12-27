@@ -2,14 +2,12 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-A small Express 4 REST API for users, backed by an in-memory store. It is the starter project for a Claude Code course; the current exercise (see `README.md`) adds Claude configuration only, so don't change the app code unless asked.
+A small Express 4 REST API for users, backed by an in-memory store.
 
 ## Commands
 
-- `npm install` – install dependencies
 - `npm run dev` – start the API with auto-reload on http://localhost:3000
 - `npm test` – run all tests
-- `node --test tests/users.test.js` – run one test file
 - `node --test --test-name-pattern="returns 404" tests/users.test.js` – run a single test by name
 - `npm run lint` – ESLint; CI runs lint and then tests on Node 22
 

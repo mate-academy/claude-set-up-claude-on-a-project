@@ -24,4 +24,5 @@ The rules are in `.claude/settings.json`:
 
 ## Verification
 
-TODO: in a fresh session, confirm that `/memory` lists `CLAUDE.md` and `/permissions` lists these rules, then record the result here.
+- Asked a fresh Claude session, with its tools turned off, "How do I run the tests here?". It answered correctly from `CLAUDE.md`, including the single-test command and `node:test` rather than Jest.
+- TODO: confirm that `/memory` lists `CLAUDE.md` and `/permissions` lists the allow, ask and deny rules.
