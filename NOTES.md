@@ -12,4 +12,16 @@ This PR also changes `.gitignore`, which isn't one of the listed deliverables. E
 
 ## Permission rules
 
-TODO: add once `.claude/settings.json` exists. Cover which rules were added, what could go wrong without the deny rule, and whether `/memory` and `/permissions` show everything loaded.
+The rules are in `.claude/settings.json`:
+
+- **Allow** `npm test` and `npm run lint`: safe checks that run often, so being asked each time only slows things down.
+- **Ask** before `git push`: it publishes work to other people, so I want to confirm it each time.
+- **Deny** reading `.env`, and `git push --force` / `-f`.
+
+**Without the deny rules:** Claude could read real secrets from `.env` into the conversation, and from there they could end up in code, logs or a commit. A force-push could overwrite commits on the remote, including other people's work.
+
+**Limits:** the force-push rules match the start of the command, so `git push origin main --force` isn't caught by them. It still hits the ask rule, so I would see it before it runs.
+
+## Verification
+
+TODO: in a fresh session, confirm that `/memory` lists `CLAUDE.md` and `/permissions` lists these rules, then record the result here.
