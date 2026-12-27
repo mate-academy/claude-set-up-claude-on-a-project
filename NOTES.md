@@ -17,10 +17,6 @@ Which permission rules did you add, and what could go wrong without your deny ru
 I added in allow to do the npm test.
 I added to ask for the git push.
 I denied to Read .env file, and to do git force push.
-
 .env would contain the secrets that should not be shared to anyone. It is important that any read be denied.
 The force push risks rewriting the remote branch's history, and can wipe out commits from teammates have pushed.
-
 In a fresh session, /memory showed CLAUDE.md as loaded, and /permissions showed my allow, ask and deny rules.
-
-
