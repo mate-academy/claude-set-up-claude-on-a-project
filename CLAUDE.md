@@ -2,7 +2,7 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-A small Express 4 API (users and health endpoints) used as the starter project for the Claude Code course. The course work is setting up Claude Code (`CLAUDE.md`, `.claude/settings.json`, `NOTES.md`); do not change the app code unless asked.
+A small Express 4 API (users and health endpoints) used as the starter project for the Claude Code course.
 
 ## Commands
 
