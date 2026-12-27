@@ -1,0 +1,19 @@
+# My Personal Notes
+
+## Question 1
+
+What did you put in your CLAUDE.md, and what did you deliberately leave out, and why?
+
+I've put the structure Commands, Conventions, and Architecture. I know what I need to run for which reason, the conventions of how to process for different tests, and with the architecture, where the different files are.
+
+I've left out any secrets.
+
+## Question 2
+
+Which permission rules did you add, and what could go wrong without your deny rule?
+
+I added in allow to do the npm test.
+I added to ask for the git push.
+I denied to Read .env folder, and to do git force push.
+
+
