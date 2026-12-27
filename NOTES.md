@@ -14,6 +14,6 @@ Which permission rules did you add, and what could go wrong without your deny ru
 
 I added in allow to do the npm test.
 I added to ask for the git push.
-I denied to Read .env folder, and to do git force push.
+I denied to Read .env file, and to do git force push.
 
-
+.env would contain the secrets that should not be shared to anyone. It is important that any read be denied.
