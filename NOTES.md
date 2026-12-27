@@ -17,3 +17,4 @@ I added to ask for the git push.
 I denied to Read .env file, and to do git force push.
 
 .env would contain the secrets that should not be shared to anyone. It is important that any read be denied.
+The force push risks rewriting the remote branch's history, and can wipe out commits from teammates have pushed.
