@@ -23,8 +23,6 @@ deny がないと、Claude が作業中に `.env` を読み、API キーやパ�
 
 ## 動作確認
 
-<!-- TODO: 新しいセッションで確認してから [x] にし、このコメントを消す -->
-
-- [ ] `/memory` に `CLAUDE.md` が表示された
-- [ ] `/permissions` に allow / ask / deny の各ルールが表示された
-- [ ] 「テストはどうやって実行しますか？」に、`CLAUDE.md` をもとに `npm test` と答えた
+- [x] `/memory` に `CLAUDE.md` が表示された
+- [x] `/permissions` に allow / ask / deny の各ルールが表示された
+- [x] 「テストはどうやって実行しますか？」に、`CLAUDE.md` をもとに `npm test` と答えた
