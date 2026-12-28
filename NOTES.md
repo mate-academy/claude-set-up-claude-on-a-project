@@ -16,3 +16,4 @@ Without the deny rules, Claude could read real secrets from `.env` into the conv
 
 ## Verification
 
+In a fresh session, `/memory` showed the project `CLAUDE.md` as loaded, and `/permissions` listed my allow, ask and deny rules. When I asked "How do I run the tests here?", Claude answered `npm test` without any extra explanation from me.
