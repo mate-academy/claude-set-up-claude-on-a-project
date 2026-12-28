@@ -3,22 +3,16 @@
   "permissions": {
     "allow": [
       "Bash(npm test:*)",
-      "Bash(npm run lint:*)",
-      "PowerShell(npm test:*)",
-      "PowerShell(npm run lint:*)"
+      "Bash(npm run lint:*)"
     ],
     "ask": [
-      "Bash(git push:*)",
-      "PowerShell(git push:*)"
+      "Bash(git push:*)"
     ],
     "deny": [
       "Read(./.env)",
       "Bash(git push *--force*)",
       "Bash(git push -f*)",
-      "Bash(git push * -f*)",
-      "PowerShell(git push *--force*)",
-      "PowerShell(git push -f*)",
-      "PowerShell(git push * -f*)"
+      "Bash(git push * -f*)"
     ]
   }
 }

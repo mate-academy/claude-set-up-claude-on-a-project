@@ -7,7 +7,6 @@ Express 4 REST API for users, backed by an in-memory store.
 - `npm run dev` — start the API on port 3000 with automatic restart.
 - `npm test` — run all tests.
 - `npm run lint` — run ESLint.
-- `node --test --test-name-pattern="404" tests/users.test.js` — run tests matching the 404 pattern.
 
 ## Conventions
 

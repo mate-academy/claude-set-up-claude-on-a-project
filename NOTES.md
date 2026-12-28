@@ -12,14 +12,15 @@ one-off tasks to avoid unnecessary context and security risks.
 
 ## Permission Rules
 
-I allowed testing and linting commands in Bash and PowerShell
-because they are frequently used for quality validation.
+I allowed the Bash commands for testing and linting (npm test and
+npm run lint) because they are frequently used for quality
+validation.
 
-I added an ask rule for git push to maintain human oversight
+I added a Bash ask rule for git push to maintain human oversight
 when publishing changes.
 
 I denied reading .env to reduce the risk of exposing secrets,
-and added force-push restrictions to help prevent unintended
+and denied force pushes through Bash to help prevent unintended
 changes to remote Git history.
 
 ## Verification
