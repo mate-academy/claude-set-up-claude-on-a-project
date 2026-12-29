@@ -17,6 +17,8 @@ Without the deny rules, Claude could read real secrets into a session, or a forc
 ## Checks
 
 - Claude Code 2.1.314 is installed and signed in.
+- `/memory` shows `CLAUDE.md` loaded: it is listed as Project instructions, checked in at `./CLAUDE.md`.
+- `/permissions` shows my rules: `npm test` and `npm run lint` under Allow, `git push` under Ask, and reading `.env` and both force-push forms under Deny.
 - `/context` lists this project's `CLAUDE.md` under Memory files.
 - Asked "How do I run the tests here?", Claude answered `npm test` from CLAUDE.md.
 - With a dummy `.env` in place, Claude's attempt to read it was denied by the settings.
