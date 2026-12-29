@@ -6,10 +6,9 @@ A small Express 4 REST API for users, backed by an in-memory store.
 
 ## Commands
 
-- `npm run dev` – start the API with auto-reload on http://localhost:3000
-- `npm test` – run all tests
-- `node --test --test-name-pattern="returns 404" tests/users.test.js` – run a single test by name
-- `npm run lint` – ESLint; CI runs lint and then tests on Node 22
+- `npm test`
+- `npm run lint`
+- `git diff`
 
 ## Conventions
 

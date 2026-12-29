@@ -1,5 +1,4 @@
 # Notes
-
 ## CLAUDE.md
 
 **What's in it:** a one-line description, the commands used most often (including how to run a single test), four conventions, and a short architecture section. I kept things Claude could easily get wrong: use CommonJS rather than ES modules, use `node:test` rather than Jest, go through `db/store.js` for data, and keep the guard in `server.js` that lets tests import the app without opening a port.
