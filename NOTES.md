@@ -1,4 +1,4 @@
-# Notes
+# Notes 
 
 ## What I put in my CLAUDE.md
 
