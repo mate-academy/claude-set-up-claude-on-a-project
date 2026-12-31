@@ -19,3 +19,4 @@ A small Express REST API (users and health check) backed by an in-memory store; 
 
 - `server.js` builds the app, mounts the routers, and exports `app`. It only listens when run directly, so tests can import it without opening a port; keep that guard.
 - `routes/` has one router file per resource. A new resource needs its own file plus an `app.use("/<resource>", ...)` line in `server.js`.
+- `db/store.js` holds the in-memory data, which resets on restart. Routes read and write data through its exported functions, not directly.
