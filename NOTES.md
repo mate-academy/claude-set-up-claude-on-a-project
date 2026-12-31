@@ -24,3 +24,39 @@ These are in `.claude/settings.json`:
 
 - **Reading `.env`:** Claude could read passwords or API keys into its context while working on something else. They could then end up in its output, in code, or in a commit.
 - **Force-push:** Claude could overwrite the history of a remote branch and wipe out other people's commits. With only the ask rule, one careless approval would be enough.
+
+## This is what /memory show
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+A small Express REST API (users and health check) backed by an in-memory store; the starter project for a Claude Code course.
+
+## Commands
+
+- `npm run dev` — start on http://localhost:3000 with auto-reload (`PORT` overrides)
+- `npm test` — run all tests (Node's built-in runner)
+- `npm run lint` — ESLint; CI runs lint and tests on Node 22
+
+## Conventions
+"~/Documents/claude-set-up/claude-set-up-claude-on-a-project/CLAUDE.md" 22L, 1118B
+
+## This is /permission
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm test)",
+      "Bash(npm run lint)"
+    ],
+    "ask": [
+      "Bash(git push:*)"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Bash(git push *--force*)",
+      "Bash(git push -f*)",
+      "Bash(git push * -f*)"
+    ]
+  }
+} 
+
