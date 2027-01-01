@@ -14,18 +14,14 @@
 
 - **Allow** `npm test` and `npm run lint`: they are safe and run often, so prompts would only slow things down.
 - **Ask** before `git push`: it affects the shared remote, so I want to confirm each one.
-- **Deny** reading `.env` and force-pushing (`--force` and `-f`).
+- **Deny** reading `.env` and force-pushing (`--force` and `-f`), wherever the flag appears in the command. This also blocks `--force-with-lease`.
 
 **What could go wrong without the deny rules:** Claude could read real secrets into its context and repeat them in output or code. A force-push could overwrite commits on the remote, including other people's work.
 
-**Limits:** the force-push rules match the start of the command, so `git push origin main --force` is not denied, but it should still trigger the "ask" rule. The `.env` rule does not stop a script that opens the file itself.
-
-## Other change
-
-I also fixed `.gitignore`. Its entries were indented, so Git was not ignoring `.env` even though the README says it does.
+**Limits:** the force-push rules match the command text, so they cover `git push origin main --force` but not other ways to force a push, such as `git push origin +main`. That should still trigger the "ask" rule. The `.env` rule does not stop a script that opens the file itself.
 
 ## Verification
 
-- [ ] `claude --version` runs
-- [ ] `/memory` shows the project `CLAUDE.md` as loaded
-- [ ] `/permissions` shows the allow, ask and deny rules
+- [x] `claude --version` runs: `2.1.358 (Claude Code)`
+- [x] `/memory` shows the project `CLAUDE.md` as loaded: "Project instructions: Checked in at ./CLAUDE.md"
+- [x] `/permissions` shows the allow, ask and deny rules: 2 allow, 1 ask and 6 deny rules from `.claude/settings.json`
