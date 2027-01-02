@@ -25,7 +25,6 @@ node --test --test-name-pattern="GET /health" tests/users.test.js  # un test por
 - **Rutas**: cada recurso tiene su propio router en `routes/` y se monta en `server.js` con un prefijo (`/users`, `/health`).
 - **Capa de datos**: [db/store.js](db/store.js) es el único sitio que guarda estado (un array de usuarios y un contador de ids). Los routers llaman a sus funciones (`getAllUsers`, `getUserById`, `createUser`) y nunca tocan el array directamente. Para cambiar a una base de datos real, la modificación debería quedar dentro de `store.js`.
 - **Tests**: [tests/users.test.js](tests/users.test.js) importa `app` y hace peticiones HTTP con `supertest`. Como el estado es global en memoria, los tests comparten datos entre sí: no asumas un estado inicial vacío ni un id concreto al crear usuarios.
-- **CI**: [.github/workflows/ci.yml](.github/workflows/ci.yml) ejecuta `npm install`, `npm run lint` y `npm test` en cada push y pull request. Si cambias algo, comprueba que lint y tests pasan en local antes de subirlo.
 
 ## Convenciones
 
