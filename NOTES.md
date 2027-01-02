@@ -24,3 +24,4 @@ The `.env` deny rule is also not a replacement for `.gitignore`. The `.env` line
 - A fresh session answered "How do I run the tests here?" from `CLAUDE.md`, including the single-test command.
 - A fresh session that tried to read `.env` was blocked by the permission settings.
 - `npm test` (4 tests) and `npm run lint` pass.
+- `/memory` lists the loaded `CLAUDE.md` and `/permissions` lists the rules. The two fresh-session checks above confirm the effect of both: the answer came from `CLAUDE.md`, and the `.env` deny rule was enforced.
