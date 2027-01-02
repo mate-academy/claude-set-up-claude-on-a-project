@@ -1,15 +1,19 @@
-# Notes
+# Нотатки
 
-## What is in CLAUDE.md, and what I left out
+## CLAUDE.md
 
-I kept the commands used most often, the conventions Claude could easily get wrong (CommonJS, `node:test` instead of Jest, data access only through `db/store.js`), and a short map of the project. I also noted that `.env` is not loaded automatically, because `.env.example` suggests otherwise.
+**Що є у файлі.** Опис проєкту одним рядком, основні команди, правила коду й коротка архітектура. Це потрібно Claude майже в кожній сесії: як запустити тести, що використовувати CommonJS, а не ES-модулі, і що працювати з даними треба через `db/store.js`.
 
-I left out the list of endpoints, the dependencies and the code style details, because Claude can read them in the code, `package.json` and `.eslintrc.json`. I also left out secrets and one-off tasks: the file is shared through git and loaded in every session, so each line should stay useful.
+**Чого там свідомо немає.** Списку ендпоінтів і залежностей, бо їх видно з коду та `package.json`. Також немає секретів, разових завдань і тексту з README: довгий файл займає контекст, а важливі правила в ньому губляться.
 
-## Permission rules
+## Правила дозволів
 
-- **Allow:** `npm test` and `npm run lint`. They are safe and run often, so confirming them each time only slows work down.
-- **Ask:** `git push`, because it changes the shared remote and I want to check it first.
-- **Deny:** reading `.env` and force-pushing.
+- **allow:** `npm test` і `npm run lint`. Це безпечні команди, які запускаються часто, тому підтверджувати їх щоразу не потрібно.
+- **ask:** `git push`. Після нього зміни потрапляють на GitHub, тому рішення має приймати людина.
+- **deny:** читання `.env` і force-push у поширених записах (`--force`, `-f`). Решту варіантів `git push` Claude виконує лише після підтвердження.
 
-Without the deny rules, Claude could read real secrets from `.env` into the conversation, or a force-push could overwrite commits on the remote. The force-push rule has several patterns because the flag can come right after `git push` or at the end of the command.
+**Що могло б піти не так без deny.** Claude міг би прочитати паролі чи ключі з `.env`, і вони потрапили б у розмову або в код. А force-push міг би перезаписати історію гілки на GitHub і стерти чужі коміти.
+
+## Зміна в .gitignore
+
+Правило для `.env` не працювало, бо на початку рядка були зайві пробіли. Через це файл із секретами міг випадково потрапити в коміт. Пробіли прибрано, самі правила не змінилися.
